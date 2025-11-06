@@ -30,8 +30,8 @@ public class PaymentServiceImpl implements PaymentService {
     public Payment createPayment(Payment payment, Long appointmentId, Long doctorId, Long patientId, Long hospitalId) {
         Appointment appointment = appointmentRepository.findById(appointmentId).orElseThrow();
         Doctor doctor = doctorRepository.findById(doctorId).orElseThrow();
-        Patient patient = patientRepository.findById(patientId).orElseThrow();
-        Hospital hospital = hospitalRepository.findById(hospitalId).orElseThrow();
+        Patient patient = patientRepository.findById(patientId.intValue()).orElseThrow();  // Integer
+        Hospital hospital = hospitalRepository.findById(hospitalId.intValue()).orElseThrow();  // Integer
 
         payment.setAppointment(appointment);
         payment.setDoctor(doctor);
@@ -41,6 +41,7 @@ public class PaymentServiceImpl implements PaymentService {
 
         return paymentRepository.save(payment);
     }
+
 
     @Override
     public List<Payment> getAllPayments() {
